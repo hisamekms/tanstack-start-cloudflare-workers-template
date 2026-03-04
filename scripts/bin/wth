@@ -116,6 +116,10 @@ cmd_rm() {
 
   run_hooks rm
 
+  # Ensure cwd is not inside the worktree being removed, otherwise
+  # subsequent git commands fail with "Unable to read current working directory".
+  cd "$PROJECT_ROOT"
+
   log "removing worktree: ${wt_path}"
   git worktree remove --force "$wt_path"
 
