@@ -25,6 +25,9 @@ run_hooks() {
   while IFS= read -r -d '' file; do
     hooks+=("$file")
   done < <(find "$hook_dir" -maxdepth 1 -name '*.sh' -print0 | sort -z)
+  if [ ${#hooks[@]} -eq 0 ]; then
+    return
+  fi
   for hook in "${hooks[@]}"; do
     log "running hook: ${hook}"
     bash "$hook"
